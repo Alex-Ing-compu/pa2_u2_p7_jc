@@ -1,6 +1,5 @@
 package ec.edu.uce.pa.grupo.u2;
 
-import java.time.LocalDateTime;
 import java.util.Optional;
 
 import ec.edu.uce.pa.grupo.u2.pedidos.aplication.PedidoService;
@@ -26,17 +25,16 @@ public class Main implements QuarkusApplication{
     public int run(String... args) throws Exception {
 
         System.out.println("Hello Quarkus! ");
-
+        /*
        Pedido p1 = new Pedido();
        p1.setFecha(LocalDateTime.now());
-       p1.setNumero("10ab");
-       p1.setPrecio(10.0);
-       p1.setProducto("carro");
+       p1.setNumero("PA2");
+       p1.setPrecio(200.50);
+       p1.setProducto("Compu Gamming");
 
-       //this.pedidoService.guaradar(p1);
-
-
-
+       this.pedidoService.guaradar(p1);
+       
+ 
         Optional<Pedido> pedido1 = this.pedidoService.buscarPorId(100);
 
         if (pedido1.isPresent()) {
@@ -53,7 +51,42 @@ public class Main implements QuarkusApplication{
         }else{
             System.out.println("Pedido no encontrado");
         }
+
+        // NATIVE QUERY 
+        // Buscar por número
+         System.out.println("\nREAD - NATIVE QUERY\n");
+        Optional<Pedido> pedidoNat = this.pedidoService.buscarPorNumeroNative("PA2");
+
+        if (pedidoNat.isPresent()) {
+            System.out.println("Pedido encontrado: " + pedidoNat.get());
+        } else {
+            System.out.println("Pedido no encontrado");
+        }
         
+        // Listar todos
+        List<Pedido> listPedidoNat = this.pedidoService.listarTodoNative();
+        listPedidoNat.forEach(System.out::println);
+    
+        */
+
+        //NAMED NATIVE QUERY
+          Optional<Pedido> pedidoNamed = this.pedidoService.buscarPorNumeroNamedNative("PA2");
+
+        if (pedidoNamed.isPresent()) {
+            System.out.println("Pedido encontrado: " + pedidoNamed.get());
+        } else {
+            System.out.println("Pedido no encontrado");
+        }
+        
+        Optional<Pedido> pedidoNamed1 = this.pedidoService.buscarPorProductoNamedNative("carro");
+
+        if (pedidoNamed1.isPresent()) {
+            System.out.println("Producto encontrado: " + pedidoNamed1.get());
+        } else {
+            System.out.println("Producto no encontrado");
+        }
+
+
 
        return 0;
     }
