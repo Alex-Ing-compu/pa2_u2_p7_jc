@@ -39,4 +39,10 @@ public interface PedidoRepository {
 
     public Optional<Pedido> readByProductNamedNative(String producto);
 
+    //cirteria query -------------
+     public Optional<Pedido> readByNumberNamedCriteria(String numero);
+
+    public List<Pedido> readAllFiltros(String numero, String producto, Double precioMinimo);
+
+
 }
