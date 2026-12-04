@@ -1,5 +1,6 @@
 package ec.edu.uce.pa.grupo.u2;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -24,15 +25,15 @@ public class Main implements QuarkusApplication {
     public int run(String... args) throws Exception {
 
         System.out.println("Hello Quarkus! ");
-        /*
-         * Pedido p1 = new Pedido();
-         * p1.setFecha(LocalDateTime.now());
-         * p1.setNumero("PA2");
-         * p1.setPrecio(200.50);
-         * p1.setProducto("Compu Gamming");
-         * 
-         * this.pedidoService.guaradar(p1);
-         * 
+        
+          Pedido p1 = new Pedido();
+          p1.setFecha(LocalDateTime.now());
+          p1.setNumero("PA4");
+          p1.setPrecio(200.50);
+          p1.setProducto("bus");
+          
+         this.pedidoService.guaradar(p1);
+         /*
          * 
          * Optional<Pedido> pedido1 = this.pedidoService.buscarPorId(100);
          * 
@@ -68,8 +69,13 @@ public class Main implements QuarkusApplication {
          * 
          */
 
+
+
+
+        
+
         // NAMED NATIVE QUERY
-        Optional<Pedido> pedidoNamed = this.pedidoService.buscarPorNumeroNamedNative("AB");
+        Optional<Pedido> pedidoNamed = this.pedidoService.buscarPorNumeroNative("10ab");
 
         if (pedidoNamed.isPresent()) {
             System.out.println("Pedido encontrado: " + pedidoNamed.get());
@@ -77,6 +83,27 @@ public class Main implements QuarkusApplication {
             System.out.println("Pedido no encontrado");
         }
 
+        
+        Optional<Pedido> pedidoNamed2 = this.pedidoService.buscarPorNumeroNamed("10ab");
+
+        if (pedidoNamed2.isPresent()) {
+            System.out.println("Pedido encontrado: " + pedidoNamed2.get());
+        } else {
+            System.out.println("Pedido no encontrado");
+        }
+
+        Optional<Pedido> pedidoNamed4 = this.pedidoService.buscarPorProductoNamed("10ab");
+
+        if (pedidoNamed4.isPresent()) {
+            System.out.println("Pedido encontrado: " + pedidoNamed4.get());
+        } else {
+            System.out.println("Pedido no encontrado");
+        }
+
+
+
+
+        /*
         Optional<Pedido> pedidoNamed1 = this.pedidoService.buscarPorProductoNamedNative("Compu");
 
         if (pedidoNamed1.isPresent()) {
@@ -94,7 +121,7 @@ public class Main implements QuarkusApplication {
         } else {
             System.out.println("Producto no encontrado");
         }
-        
+            */
 
         /*
         // 1

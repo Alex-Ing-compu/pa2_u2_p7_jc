@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.PedidoRepository;
+import ec.edu.uce.pa.grupo.u2.pedidos.infraestructure.interceptor.MedirTiempo;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
@@ -41,6 +42,7 @@ public class PedidoService {
     }
 
     // NATIVE QUERY
+    @MedirTiempo 
     public Optional<Pedido> buscarPorNumeroNative(String numero) {
         return this.pr.readByNumberNative(numero);
     }
@@ -50,10 +52,12 @@ public class PedidoService {
     }
 
     // NAMED QUERY
+    @MedirTiempo 
     public Optional<Pedido> buscarPorNumeroNamed(String numero) {
         return this.pr.readByNumberNamed(numero);
     }
 
+    @MedirTiempo
     public Optional<Pedido> buscarPorProductoNamed(String producto) {
         return this.pr.readByProductNamed(producto);
     }
